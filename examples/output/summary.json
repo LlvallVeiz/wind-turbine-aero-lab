@@ -1,0 +1,52 @@
+{
+  "geometry": {
+    "radius_m": 5.0,
+    "hub_radius_m": 0.5,
+    "n_blades": 3,
+    "n_elements": 40,
+    "design_lambda": 6.0,
+    "design_alpha_deg": 6.11,
+    "chord_root_m": 0.85,
+    "chord_tip_m": 0.3431318402315362,
+    "chord_max_m": 0.85,
+    "twist_root_deg": 30.076320996004434,
+    "twist_tip_deg": 0.26208186274224854,
+    "n_capped": 11
+  },
+  "lambda_opt": 5.931877827075127,
+  "cp_max": 0.4490693354987266,
+  "rated_power_W": 28753.28243710751,
+  "aep_kwh": 89788.77946920051,
+  "capacity_factor": 0.3564761933674784,
+  "weibull": {
+    "k": 2.0,
+    "mean_ms": 7.0,
+    "scale_ms": 7.898654169668587
+  },
+  "load_envelope": {
+    "max_thrust_N": 4768.356960817684,
+    "u_at_max_thrust_ms": 11.0,
+    "max_torque_Nm": 2203.5284391059454,
+    "u_at_max_torque_ms": 22.0,
+    "max_root_flap_moment_Nm_per_blade": 4510.649439644377,
+    "u_at_max_flap_ms": 11.0,
+    "max_root_edge_moment_Nm_per_blade": 599.4857664975781,
+    "u_at_max_edge_ms": 11.0,
+    "max_power_W": 28756.335276376445,
+    "u_at_max_power_ms": 22.0
+  },
+  "rated_point": {
+    "power_W": 28753.28243710751,
+    "thrust_N": 4768.356960817684,
+    "torque_Nm": 2203.2945074145646,
+    "root_flap_moment_Nm": 4510.649439644377,
+    "root_edge_moment_Nm": 599.4857664975781
+  },
+  "config": {
+    "rho": 1.225,
+    "n_elements": 40,
+    "cut_in": 3.0,
+    "rated_wind": 11.0,
+    "cut_out": 25.0
+  }
+}

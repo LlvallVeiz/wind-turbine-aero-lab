@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Wind Turbine Aero Lab - Analysis Report</title>
+<style>
+body { font-family: sans-serif; margin: 2rem auto; max-width: 860px; color: #1D2A32; }
+table { border-collapse: collapse; margin: 1rem 0; }
+th, td { border: 1px solid #c9d2d8; padding: 0.35rem 0.6rem; text-align: left; }
+th { background: #eef3f1; }
+.note { background: #fdf6ec; border-left: 4px solid #B3541E; padding: 0.6rem 1rem; }
+</style>
+</head>
+<body>
+<h1>Wind Turbine Aero Lab - Analysis Report</h1>
+<p class="note">Educational steady-state BEM model. Results are for learning and back-of-envelope analysis only - not a design certification, not a structural verification, and not a substitute for validated aeroelastic tools or wind-tunnel data.</p>
+<h2>Headline results</h2>
+<table><tr><th>Quantity</th><th>Value</th></tr><tr><td>Rotor radius / hub radius</td><td>5.0 m / 0.5 m</td></tr><tr><td>Cp_max</td><td>0.4491 at lambda = 5.932</td></tr><tr><td>Rated power (computed at 11 m/s)</td><td>28753.3 W</td></tr><tr><td>AEP (Weibull k=2, mean 7 m/s)</td><td>89788.8 kWh/yr</td></tr><tr><td>Capacity factor</td><td>0.3565</td></tr><tr><td>Max thrust</td><td>4768.4 N at 11.0 m/s</td></tr><tr><td>Max root flap moment / blade</td><td>4510.6 N*m at 11.0 m/s</td></tr></table>
+<h2>Charts</h2>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="420" viewBox="0 0 720 420">
+<rect x="0" y="0" width="720" height="420" fill="#ffffff"/>
+<text x="360" y="24" text-anchor="middle" font-family="sans-serif" font-size="15" font-weight="bold" fill="#1D2A32">Power coefficient vs tip-speed ratio</text>
+<line x1="70" y1="410.5" x2="700" y2="410.5" stroke="#e3e8eb" stroke-width="1"/>
+<text x="64" y="414.5" text-anchor="end" font-family="sans-serif" font-size="11" fill="#444444">-0.1</text>
+<line x1="70" y1="361.7" x2="700" y2="361.7" stroke="#e3e8eb" stroke-width="1"/>
+<text x="64" y="365.7" text-anchor="end" font-family="sans-serif" font-size="11" fill="#444444">0</text>
+<line x1="70" y1="312.9" x2="700" y2="312.9" stroke="#e3e8eb" stroke-width="1"/>
+<text x="64" y="316.9" text-anchor="end" font-family="sans-serif" font-size="11" fill="#444444">0.1</text>
+<line x1="70" y1="264.2" x2="700" y2="264.2" stroke="#e3e8eb" stroke-width="1"/>
+<text x="64" y="268.2" text-anchor="end" font-family="sans-serif" font-size="11" fill="#444444">0.2</text>
+<line x1="70" y1="215.4" x2="700" y2="215.4" stroke="#e3e8eb" stroke-width="1"/>
+<text x="64" y="219.4" text-anchor="end" font-family="sans-serif" font-size="11" fill="#444444">0.3</text>
+<line x1="70" y1="166.6" x2="700" y2="166.6" stroke="#e3e8eb" stroke-width="1"/>
+<text x="64" y="170.6" text-anchor="end" font-family="sans-serif" font-size="11" fill="#444444">0.4</text>
+<line x1="70" y1="117.8" x2="700" y2="117.8" stroke="#e3e8eb" stroke-width="1"/>
+<text x="64" y="121.8" text-anchor="end" font-family="sans-serif" font-size="11" fill="#444444">0.5</text>
+<line x1="70" y1="69.0" x2="700" y2="69.0" stroke="#e3e8eb" stroke-width="1"/>
+<text x="64" y="73.0" text-anchor="end" font-family="sans-serif" font-size="11" fill="#444444">0.6</text>
+<text x="12.7" y="382" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#444444">0</text>
+<text x="127.3" y="382" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#444444">2</text>
+<text x="241.8" y="382" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#444444">4</text>
+<text x="356.4" y="382" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#444444">6</text>
+<text x="470.9" y="382" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#444444">8</text>
+<text x="585.5" y="382" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#444444">10</text>
+<text x="700.0" y="382" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#444444">12</text>
+<rect x="70" y="44" width="630" height="320" fill="none" stroke="#1D2A32" stroke-width="1.2"/>
+<line x1="70" y1="72.6" x2="700" y2="72.6" stroke="#B3541E" stroke-width="1.2" stroke-dasharray="6,4"/>
+<text x="696" y="67.6" text-anchor="end" font-family="sans-serif" font-size="11" fill="#B3541E">Betz limit 16/27</text>
+<polyline points="70.0,358.5 84.3,358.1 98.6,358.3 113.0,359.2 127.3,360.5 141.6,362.3 155.9,362.0 170.2,364.0 184.5,359.4 198.9,345.1 213.2,321.7 227.5,293.6 241.8,263.5 256.1,232.3 270.5,204.3 284.8,183.2 299.1,164.5 313.4,150.7 327.7,145.6 342.0,143.3 356.4,142.8 370.7,145.4 385.0,148.8 399.3,152.9 413.6,157.5 428.0,162.5 442.3,166.9 456.6,171.6 470.9,176.6 485.2,182.0 499.5,187.7 513.9,193.8 528.2,200.3 542.5,207.2 556.8,214.6 571.1,222.6 585.5,231.3 599.8,240.8 614.1,251.4 628.4,262.6 642.7,274.4 657.0,286.9 671.4,300.0 685.7,313.7 700.0,328.0" fill="none" stroke="#1D2A32" stroke-width="2"/>
+<line x1="80" y1="58" x2="104" y2="58" stroke="#1D2A32" stroke-width="2"/>
+<text x="110" y="62" font-family="sans-serif" font-size="11" fill="#1D2A32">Cp (S809 BEM)</text>
+<text x="385" y="410" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#1D2A32">lambda (-)</text>
+<text x="16" y="204" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#1D2A32" transform="rotate(-90 16 204)">Cp (-)</text>
+</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="420" viewBox="0 0 720 420">
+<rect x="0" y="0" width="720" height="420" fill="#ffffff"/>
+<text x="360" y="24" text-anchor="middle" font-family="sans-serif" font-size="15" font-weight="bold" fill="#1D2A32">Power curve</text>
+<line x1="70" y1="364.0" x2="700" y2="364.0" stroke="#e3e8eb" stroke-width="1"/>
+<text x="64" y="368.0" text-anchor="end" font-family="sans-serif" font-size="11" fill="#444444">0</text>
+<line x1="70" y1="311.0" x2="700" y2="311.0" stroke="#e3e8eb" stroke-width="1"/>
+<text x="64" y="315.0" text-anchor="end" font-family="sans-serif" font-size="11" fill="#444444">5</text>
+<line x1="70" y1="258.0" x2="700" y2="258.0" stroke="#e3e8eb" stroke-width="1"/>
+<text x="64" y="262.0" text-anchor="end" font-family="sans-serif" font-size="11" fill="#444444">10</text>
+<line x1="70" y1="205.0" x2="700" y2="205.0" stroke="#e3e8eb" stroke-width="1"/>
+<text x="64" y="209.0" text-anchor="end" font-family="sans-serif" font-size="11" fill="#444444">15</text>
+<line x1="70" y1="152.0" x2="700" y2="152.0" stroke="#e3e8eb" stroke-width="1"/>
+<text x="64" y="156.0" text-anchor="end" font-family="sans-serif" font-size="11" fill="#444444">20</text>
+<line x1="70" y1="99.0" x2="700" y2="99.0" stroke="#e3e8eb" stroke-width="1"/>
+<text x="64" y="103.0" text-anchor="end" font-family="sans-serif" font-size="11" fill="#444444">25</text>
+<line x1="70" y1="46.1" x2="700" y2="46.1" stroke="#e3e8eb" stroke-width="1"/>
+<text x="64" y="50.1" text-anchor="end" font-family="sans-serif" font-size="11" fill="#444444">30</text>
+<text x="70.0" y="382" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#444444">0</text>
+<text x="175.0" y="382" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#444444">5</text>
+<text x="280.0" y="382" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#444444">10</text>
+<text x="385.0" y="382" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#444444">15</text>
+<text x="490.0" y="382" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#444444">20</text>
+<text x="595.0" y="382" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#444444">25</text>
+<text x="700.0" y="382" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#444444">30</text>
+<rect x="70" y="44" width="630" height="320" fill="none" stroke="#1D2A32" stroke-width="1.2"/>
+<polyline points="70.0,364.0 80.5,364.0 91.0,364.0 101.5,364.0 112.0,364.0 122.5,364.0 133.0,357.8 143.5,354.2 154.0,349.3 164.5,343.1 175.0,335.4 185.5,325.9 196.0,314.5 206.5,301.1 217.0,285.5 227.5,267.4 238.0,246.8 248.5,223.4 259.0,197.1 269.5,167.7 280.0,135.1 290.5,99.0 301.0,59.3 311.5,59.3 322.0,59.3 332.5,59.3 343.0,59.3 353.5,59.3 364.0,59.3 374.5,59.3 385.0,59.3 395.5,59.3 406.0,59.3 416.5,59.3 427.0,59.3 437.5,59.3 448.0,59.3 458.5,59.3 469.0,59.3 479.5,59.3 490.0,59.3 500.5,59.3 511.0,59.3 521.5,59.3 532.0,59.2 542.5,59.3 553.0,59.3 563.5,59.2 574.0,59.3 584.5,59.2 595.0,59.3 605.5,364.0 616.0,364.0 626.5,364.0 637.0,364.0 647.5,364.0 658.0,364.0 668.5,364.0 679.0,364.0 689.5,364.0 700.0,364.0" fill="none" stroke="#1D2A32" stroke-width="2"/>
+<line x1="80" y1="58" x2="104" y2="58" stroke="#1D2A32" stroke-width="2"/>
+<text x="110" y="62" font-family="sans-serif" font-size="11" fill="#1D2A32">Power</text>
+<text x="385" y="410" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#1D2A32">Wind speed (m/s)</text>
+<text x="16" y="204" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#1D2A32" transform="rotate(-90 16 204)">Power (kW)</text>
+</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="420" viewBox="0 0 720 420">
+<rect x="0" y="0" width="720" height="420" fill="#ffffff"/>
+<text x="360" y="24" text-anchor="middle" font-family="sans-serif" font-size="15" font-weight="bold" fill="#1D2A32">Radial load distribution at design point (8 m/s, lambda=6)</text>
+<line x1="70" y1="364.0" x2="700" y2="364.0" stroke="#e3e8eb" stroke-width="1"/>
+<text x="64" y="368.0" text-anchor="end" font-family="sans-serif" font-size="11" fill="#444444">0</text>
+<line x1="70" y1="324.5" x2="700" y2="324.5" stroke="#e3e8eb" stroke-width="1"/>
+<text x="64" y="328.5" text-anchor="end" font-family="sans-serif" font-size="11" fill="#444444">500</text>
+<line x1="70" y1="284.9" x2="700" y2="284.9" stroke="#e3e8eb" stroke-width="1"/>
+<text x="64" y="288.9" text-anchor="end" font-family="sans-serif" font-size="11" fill="#444444">1000</text>
+<line x1="70" y1="245.4" x2="700" y2="245.4" stroke="#e3e8eb" stroke-width="1"/>
+<text x="64" y="249.4" text-anchor="end" font-family="sans-serif" font-size="11" fill="#444444">1500</text>
+<line x1="70" y1="205.9" x2="700" y2="205.9" stroke="#e3e8eb" stroke-width="1"/>
+<text x="64" y="209.9" text-anchor="end" font-family="sans-serif" font-size="11" fill="#444444">2000</text>
+<line x1="70" y1="166.3" x2="700" y2="166.3" stroke="#e3e8eb" stroke-width="1"/>
+<text x="64" y="170.3" text-anchor="end" font-family="sans-serif" font-size="11" fill="#444444">2500</text>
+<line x1="70" y1="126.8" x2="700" y2="126.8" stroke="#e3e8eb" stroke-width="1"/>
+<text x="64" y="130.8" text-anchor="end" font-family="sans-serif" font-size="11" fill="#444444">3000</text>
+<line x1="70" y1="87.3" x2="700" y2="87.3" stroke="#e3e8eb" stroke-width="1"/>
+<text x="64" y="91.3" text-anchor="end" font-family="sans-serif" font-size="11" fill="#444444">3500</text>
+<line x1="70" y1="47.7" x2="700" y2="47.7" stroke="#e3e8eb" stroke-width="1"/>
+<text x="64" y="51.7" text-anchor="end" font-family="sans-serif" font-size="11" fill="#444444">4000</text>
+<text x="61.9" y="382" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#444444">0.5</text>
+<text x="133.7" y="382" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#444444">1</text>
+<text x="205.5" y="382" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#444444">1.5</text>
+<text x="277.3" y="382" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#444444">2</text>
+<text x="349.1" y="382" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#444444">2.5</text>
+<text x="420.9" y="382" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#444444">3</text>
+<text x="492.7" y="382" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#444444">3.5</text>
+<text x="564.5" y="382" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#444444">4</text>
+<text x="636.3" y="382" text-anchor="middle" font-family="sans-serif" font-size="11" fill="#444444">4.5</text>
+<rect x="70" y="44" width="630" height="320" fill="none" stroke="#1D2A32" stroke-width="1.2"/>
+<polyline points="70.0,359.5 86.2,356.4 102.3,354.1 118.5,352.0 134.6,349.8 150.8,347.7 166.9,345.4 183.1,343.1 199.2,340.7 215.4,338.2 231.5,335.7 247.7,333.2 263.8,331.2 280.0,329.2 296.2,327.2 312.3,325.2 328.5,323.3 344.6,321.3 360.8,319.3 376.9,317.4 393.1,315.4 409.2,313.5 425.4,311.6 441.5,309.7 457.7,307.8 473.8,305.9 490.0,304.0 506.2,302.2 522.3,300.4 538.5,298.7 554.6,297.1 570.8,295.6 586.9,294.3 603.1,293.2 619.2,292.5 635.4,292.4 651.5,293.2 667.7,295.1 683.8,298.7 700.0,306.2" fill="none" stroke="#1D2A32" stroke-width="2"/>
+<line x1="80" y1="58" x2="104" y2="58" stroke="#1D2A32" stroke-width="2"/>
+<text x="110" y="62" font-family="sans-serif" font-size="11" fill="#1D2A32">dT/dr (N/m)</text>
+<polyline points="70.0,348.3 86.2,332.8 102.3,320.1 118.5,308.0 134.6,296.1 150.8,284.4 166.9,272.8 183.1,261.3 199.2,250.0 215.4,238.9 231.5,228.1 247.7,217.9 263.8,208.0 280.0,198.2 296.2,188.6 312.3,179.2 328.5,170.0 344.6,160.9 360.8,151.9 376.9,143.1 393.1,134.4 409.2,125.9 425.4,117.5 441.5,109.3 457.7,101.4 473.8,93.7 490.0,86.4 506.2,79.5 522.3,73.2 538.5,67.7 554.6,63.2 570.8,60.2 586.9,59.2 603.1,61.1 619.2,67.0 635.4,79.1 651.5,100.2 667.7,131.5 683.8,177.1 700.0,245.5" fill="none" stroke="#20A145" stroke-width="2"/>
+<line x1="80" y1="74" x2="104" y2="74" stroke="#20A145" stroke-width="2"/>
+<text x="110" y="78" font-family="sans-serif" font-size="11" fill="#1D2A32">dP/dr (W/m)</text>
+<text x="385" y="410" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#1D2A32">Radius (m)</text>
+<text x="16" y="204" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#1D2A32" transform="rotate(-90 16 204)">Load per metre</text>
+</svg>
+<h2>Sensitivity (baseline rated power held fixed)</h2>
+<table><tr><th>Case</th><th>Cp_max</th><th>lambda_opt</th><th>P @ 8 m/s (W)</th><th>AEP (kWh/yr)</th><th>AEP delta</th></tr><tr><td>baseline</td><td>0.4491</td><td>5.932</td><td>11060.6</td><td>89788.8</td><td>+0.00%</td></tr><tr><td>air_density_1.00</td><td>0.4491</td><td>5.932</td><td>9029.1</td><td>78970.6</td><td>-12.05%</td></tr><tr><td>cd_x1.5_rough</td><td>0.4174</td><td>5.869</td><td>10281.3</td><td>85793.3</td><td>-4.45%</td></tr><tr><td>pitch_offset_+1</td><td>0.4468</td><td>5.776</td><td>11005.1</td><td>89504.2</td><td>-0.32%</td></tr><tr><td>pitch_offset_-1</td><td>0.4422</td><td>5.849</td><td>10892.2</td><td>88925.9</td><td>-0.96%</td></tr><tr><td>cl_x0.90_derate</td><td>0.4427</td><td>6.180</td><td>10903.1</td><td>88981.1</td><td>-0.90%</td></tr></table>
+<h2>Validation</h2>
+<table><tr><th>Check</th><th>Result</th><th>Detail</th></tr><tr><td>actuator-disk Betz point</td><td>PASS</td><td>Cp(a=1/3)=0.592593 (16/27=0.592593), CT=0.888889 (8/9=0.888889)</td></tr><tr><td>Buhl correction continuity at a=0.4</td><td>PASS</td><td>CT(0.4)=0.960000, CT(0.4+)=0.960000, expected 0.96</td></tr><tr><td>Prandtl tip/hub loss limits</td><td>PASS</td><td>F_tip(R)=0.0, F_hub(R_hub)=0.0, F_tip(2.5m)=0.9995</td></tr><tr><td>S809 nodes reproduced exactly</td><td>PASS</td><td>27 measured nodes checked</td></tr><tr><td>S809 linear interpolation (hand value)</td><td>PASS</td><td>Cl(3.035)=0.42600 (hand 0.426), Cd=0.01275 (hand 0.01275)</td></tr><tr><td>blade twist monotonic, tip chord &lt; mid chord</td><td>PASS</td><td>twist 30.08 -&gt; 0.26 deg, chord mid 0.582 m, tip 0.343 m</td></tr><tr><td>design alpha recovered at lambda_design</td><td>PASS</td><td>mid-span alpha 5.99..6.11 deg (design 6.11), converged 40/40</td></tr><tr><td>momentum vs blade-element thrust consistency</td><td>PASS</td><td>momentum 2536.8 N vs blade 2536.8 N (rel. diff 0.000%)</td></tr><tr><td>Cp_max below Betz limit and realistic</td><td>PASS</td><td>Cp_max=0.4491 at lambda=5.932 (Betz 0.5926)</td></tr><tr><td>pitch regulation holds rated power (20 m/s)</td><td>PASS</td><td>P(20)=28751.2 W vs rated 28753.3 W (rel. diff 0.007%), pitch 19.52 deg</td></tr><tr><td>zero power below cut-in / above cut-out</td><td>PASS</td><td>P(2 m/s)=0.0, P(26 m/s)=0.0</td></tr><tr><td>Weibull pdf normalisation and mean</td><td>PASS</td><td>integral=0.99999, numeric mean=7.0000 m/s (prescribed 7.0)</td></tr><tr><td>AEP and capacity factor sane</td><td>PASS</td><td>AEP=90081.9 kWh/yr, CF=0.3576 (k=2.0, mean=7.0 m/s)</td></tr></table>
+</body>
+</html>
